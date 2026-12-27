@@ -53,7 +53,6 @@ func main() {
 func doWork(work chan string, wg *sync.WaitGroup, client *http.Client) {
     defer wg.Done()
     for url := range work {
-        defer wg.Done()
         req, err := http.NewRequest("GET", url, nil)
         if err != nil {
             log.Println(err)
